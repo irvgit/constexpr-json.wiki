@@ -21,5 +21,8 @@ auto constexpr data = std::to_array(R"(
     }
 )");
 
-auto constexpr result = json::read(data).at_key("address"sv).at_key("address_line"sv).at_index(1).to<std::string_view>();
+auto constexpr result = json::read(data).at_key("address").at_key("address_line").at_index(1).to<std::string_view>();
 ```
+Alternatively with pipe syntax:
+```cpp
+auto constexpr result = data | json::at_key("address") | json::at_key("address_line") | json::at_index(1) | json::to<std::string_view>;
